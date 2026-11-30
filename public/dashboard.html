@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtuous - Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body onload="obterDados()">
+  <div class="tela_dashboard">
+
+  
+    <aside class="menu_lateral" id="menu_lateral">
+      <a href="index.html"><img class="logo_menu" src="assets/imgs/logo_virtuous_brilho.png"
+          alt="Virtuous - página inicial"></a>
+
+      <nav class="links_menu">
+        <a href="quiz.html">Quiz</a>
+        <a href="dashboard.html" class="ativo">Dashboard</a>
+        <a href="index.html">Voltar ao site</a>
+      </nav>
+
+        <a class="botao_sair" href="#" onclick="limparSessao(); return false;">Sair</a>
+
+    </aside>
+
+  
+    <main class="conteudo">
+
+      <div class="topo_dashboard">
+        <div class="grupo_titulo">
+          <button class="botao_menu" id="botao_menu" type="button" onclick="alternarMenu()"
+            title="Ocultar ou mostrar o menu" aria-label="Ocultar ou mostrar o menu">&#9776;</button>
+          <div>
+            <p class="rotulo rotulo_dourado">Visão geral</p>
+            <h1>O Virtuous em <em>números</em></h1>
+          </div>
+        </div>
+        <p class="saudacao">Olá, <em id="nomeUsuario"></em></p>
+      </div>
+
+      <p id="aviso_erro" style="display: none;"></p>
+
+      <div class="grade_indicadores">
+        <div class="indicador">
+          <span class="indicador_titulo">Pessoas cadastradas</span>
+          <span class="indicador_valor" id="kpi_cadastrados">-</span>
+          <span class="indicador_nota">em todos os níveis de familiaridade</span>
+        </div>
+        <div class="indicador">
+          <span class="indicador_titulo">Já fizeram algum quiz</span>
+          <span class="indicador_valor" id="kpi_participantes">-</span>
+          <span class="indicador_nota" id="kpi_participantes_nota"></span>
+        </div>
+        <div class="indicador">
+          <span class="indicador_titulo">Taxa de acerto geral</span>
+          <span class="indicador_valor" id="kpi_acerto">-</span>
+          <span class="indicador_nota" id="kpi_acerto_nota">no quiz de conhecimento</span>
+        </div>
+        <div class="indicador">
+          <span class="indicador_titulo">Compositor mais frequente</span>
+          <span class="indicador_valor indicador_texto" id="kpi_compositor">-</span>
+          <span class="indicador_nota" id="kpi_compositor_nota">no teste de afinidade</span>
+        </div>
+      </div>
+
+      <div class="grade_graficos">
+
+       
+
+          <section class="card_grafico card_perguntas">
+            <h2 class="titulo_grafico">Acerto por pergunta</h2>
+            <p class="legenda_grafico">Quiz de conhecimento</p>
+            <div class="area_grafico" id="area_perguntas"><canvas id="grafico_perguntas"></canvas></div>
+            <p class="nota_grafico" id="nota_menor"></p>
+          </section>
+
+          <section class="card_grafico card_desempenho">
+            <h2 class="titulo_grafico">Acerto por familiaridade</h2>
+            <p class="legenda_grafico">Quiz de conhecimento</p>
+            <div class="area_grafico" id="area_desempenho"><canvas id="grafico_desempenho"></canvas></div>
+          </section>
+
+          <section class="card_grafico card_publico_instrumento">
+            <h2 class="titulo_grafico">Público por instrumento</h2>
+            <p class="legenda_grafico">Pessoas cadastradas</p>
+            <div class="area_grafico" id="area_instrumento"><canvas id="grafico_instrumento"></canvas></div>
+          </section>
+
+        
+
+        <section class="card_grafico card_compositores">
+          <h2 class="titulo_grafico">Qual compositor sai mais?</h2>
+          <p class="legenda_grafico">Quiz de personalidade</p>
+          <div class="area_grafico" id="area_compositores"><canvas id="grafico_compositores"></canvas></div>
+          <p class="nota_grafico"></p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="js/sessao.js"></script>
+  <script src="js/dados_quiz.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
