@@ -1,0 +1,389 @@
+/* =====================================================
+   style.css - estilos que se repetem em TODAS as páginas internas
+   (mesmo padrão visual do index.css: cores, fontes, header, footer)
+   ===================================================== */
+
+/* ---------- Cores e fontes (as mesmas do index) ----------
+   fundo escuro ........ #0d1018
+   fundo mais escuro ... #06070b
+   azul dos cards ...... #1a2748
+   vinho ............... #6b2638
+   dourado ............. #e0b35c (claro: #ecc780)
+   texto claro ......... #f1ead9
+   títulos ............. Cormorant Garamond
+   textos .............. Josefin Sans
+------------------------------------------------------- */
+
+html {
+  font-size: 90%;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+
+
+/* ---------- Header (pílula flutuante, igual ao index) ---------- */
+
+header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  width: min(1120px, calc(100% - 32px));
+  z-index: 10;
+  transform: translateX(-50%);
+  background: linear-gradient(110deg, rgba(6, 7, 11, 0.151), rgba(26, 39, 72, 0));
+  border: 1px solid rgba(224, 179, 92, 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+header nav {
+  margin: 0 auto;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+header .logo {
+  width: 100px;
+}
+
+.botoes_guia {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 53px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  border-radius: 99px;
+    
+}
+
+.botoes_guia a:hover {
+  color: var(--dourado_claro);
+  border: 1px solid #d4af37bf;
+  padding: 10px 22px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.08);
+ 
+}
+
+/* item do menu da página aberta */
+.botoes_guia a.ativo {
+  color: var(--dourado_claro);
+}
+
+.botoes_guia .botao_entrar,
+.botao_sair{
+  padding: 10px 22px;
+  border-radius: 999px;
+  background-color: var(--dourado);
+  color: var(--preto);
+  font-weight: 600;
+}
+
+/* ---------- Footer (igual ao index, sem o teclado) ---------- */
+
+footer {
+  background-color: var(--preto);
+  color: #ede7dc;
+  padding: 8px 24px 6px;
+}
+
+footer .container_secao {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.topo_footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 12px;
+}
+
+.apresentacao_footer {
+  max-width: 380px;
+}
+
+.logo_footer img {
+  width: 300px;
+  height: auto;
+}
+
+.apresentacao_footer p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.colunas_footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-right: 100px;
+  margin-top: 4px;
+}
+
+.colunas_footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.colunas_footer a {
+  font-size: 1.0rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family:  'Josefin Sans', Georgia, 'Times New Roman', Times, serif;
+  
+}
+
+.colunas_footer a:hover {
+  color: #e0b35c;
+  transform: translate(-10px);
+ 
+}
+.titulo_coluna {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ecc780;
+  font-family: 'Cinzel', 'Cormorand Garamond', Georgia, 'Times New Roman', Times, serif;
+}
+
+.base_footer {
+  display: flex;
+  justify-content: baseline;
+  padding-top: 8px;
+  border-top: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  justify-content: center;
+}
+
+.base_footer #copy{
+  position: relative;
+  right: 17%;
+
+}
+.base_footer #love{
+  position: relative;
+  left: 5%;
+
+}
+.base_footer #contact{
+  position: relative;
+  left: 21%;
+
+
+}
+
+/* rodapé curto da área logada (quiz e dashboard) */
+.footer_simples {
+  padding: 20px 24px;
+}
+
+.footer_simples .base_footer {
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ---------- Botões (mesmo formato dos botões do index) ---------- */
+
+.botao {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: "Josefin Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* principal: dourado preenchido (como o "Descubra seu match erudito") */
+.botao_escuro {
+  background-color: var(--dourado);
+  border-color: var(--dourado);
+  color: var(--preto);
+}
+
+.botao_escuro:hover {
+  background-color: var(--dourado_claro);
+  border-color: var(--dourado_claro);
+}
+
+/* secundário: só contorno (como o "Explore o Universo Erudito") */
+.botao_contorno {
+  background: none;
+  border-color: var(--dourado_claro);
+  color: #ffffff;
+}
+
+.botao_contorno:hover {
+  background-color: var(--dourado_claro);
+  color: var(--preto);
+}
+
+.botao:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- Estrutura das páginas internas ---------- */
+
+.container_secao {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* topo de cada página: foto da sala de concerto com camada escura */
+.cabecalho_pagina {
+  padding: 160px 24px 90px;
+  text-align: center;
+  background-image: linear-gradient(rgba(13, 16, 24, 0.7), rgba(13, 16, 24, 0.95)), url(../assets/imgs/fundo_sala_concerto.png);
+  background-size: cover;
+  background-position: center;
+}
+
+.cabecalho_pagina h1 {
+  margin-top: 12px;
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+}
+
+.texto_intro {
+  max-width: 620px;
+  margin: 20px auto 0;
+  font-size: 1.1rem;
+  color: var(--texto_suave);
+}
+
+.secao_pagina {
+  padding: 80px 24px;
+}
+
+/* faixas com o fundo de linhas e o topo arredondado (como a seção Explorar do index) */
+.secao_areia {
+  background-color: var(--preto);
+  background-image: url(../assets/imgs/fundo_explorar.png);
+  background-size: cover;
+  border-radius: 100px 100px 0 0;
+}
+
+/* faixa com o fundo de interrogações (como a chamada do quiz no index) */
+.secao_escura {
+  background-color: #10162a;
+  background-image: url(../assets/imgs/fundo_cta.png);
+  background-size: cover;
+  border-radius: 100px 100px 0 0;
+}
+
+.titulo_bloco {
+  margin-bottom: 40px;
+  font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+}
+
+/* texto pequeno em maiúsculas acima dos títulos */
+.rotulo {
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.rotulo_dourado {
+  color: var(--dourado_claro);
+}
+
+/* etiqueta com contorno (ex.: "Barroco", "Para começar") */
+.etiqueta {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 14px;
+  border: 1px solid var(--dourado);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dourado_claro);
+}
+
+/* "Continue explorando": links para os outros caminhos */
+.grade_proximos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.link_caminho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 30px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background-color: rgba(6, 7, 11, 0.6);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.link_caminho:hover {
+  border-color: var(--dourado_claro);
+  color: var(--dourado_claro);
+}
+
+/* ---------- Telas menores (tablet e celular) ---------- */
+
+@media (max-width: 800px) {
+  .botoes_guia {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+
+  header {
+    border-radius: 28px;
+  }
+
+  .cabecalho_pagina {
+    padding: 190px 20px 60px;
+  }
+
+  .cabecalho_pagina h1,
+  .titulo_bloco {
+    font-size: 3rem;
+  }
+
+  .secao_pagina {
+    padding: 56px 20px;
+  }
+
+  .secao_areia,
+  .secao_escura {
+    border-radius: 48px 48px 0 0;
+  }
+
+  .grade_proximos {
+    grid-template-columns: 1fr;
+  }
+
+  .colunas_footer {
+    margin-right: 0;
+    margin-top: 0;
+  }
+}

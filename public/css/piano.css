@@ -1,0 +1,158 @@
+/* =====================================================
+   piano.css - estilos só da página Universo do piano
+   ===================================================== */
+
+/* topo da página com a foto do piano */
+.cabecalho_pagina {
+  background-image: linear-gradient(rgba(13, 16, 24, 0.7), rgba(13, 16, 24, 0.95)), url(../assets/imgs/piano.png);
+}
+
+/* ---------- Como o som nasce: 3 cards por linha ---------- */
+
+.passos_som {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  list-style: none;
+}
+
+.passos_som li {
+  padding: 26px;
+  border-radius: 24px;
+  background-color: var(--azul);
+}
+
+.numero_passo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: var(--dourado);
+  font-weight: 600;
+  color: var(--preto);
+}
+
+.passos_som h3 {
+  margin-bottom: 8px;
+  font-size: 1.8rem;
+  color: var(--dourado_claro);
+}
+
+.passos_som p {
+  font-size: 0.95rem;
+  color: var(--texto_suave);
+}
+
+/* ---------- Peças principais ---------- */
+
+.grade_pecas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.peca {
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--borda);
+  background-color: rgba(6, 7, 11, 0.7);
+}
+
+.peca h3 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+.peca p {
+  font-size: 0.95rem;
+  color: var(--texto_suave);
+}
+
+/* ---------- Pedais ---------- */
+
+.grade_pedais {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pedal {
+  padding: 26px;
+  border-radius: 24px;
+  background-color: var(--preto);
+}
+
+/* desenho simples de um pedal, só com CSS */
+.desenho_pedal {
+  width: 110px;
+  height: 20px;
+  margin-bottom: 24px;
+  border-radius: 4px 4px 28px 28px;
+  background-color: var(--dourado);
+}
+
+.pedal h3 {
+  font-size: 2.4rem;
+}
+
+.nome_pedal {
+  margin: 8px 0 12px 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.pedal p {
+  font-size: 0.95rem;
+  color: var(--texto_suave);
+}
+
+.nota_pedais {
+  margin-top: 32px;
+  max-width: 700px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--texto_suave);
+}
+
+/* ---------- Curiosidades: cards vinho, como as citações do index ---------- */
+
+.grade_curiosidades_piano {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.curiosidade_piano {
+  padding: 26px;
+  border-radius: 24px;
+  background-color: var(--vinho);
+}
+
+.numero_destaque {
+  margin-bottom: 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--dourado_claro);
+}
+
+.curiosidade_piano p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 800px) {
+  .passos_som,
+  .grade_pecas,
+  .grade_pedais,
+  .grade_curiosidades_piano {
+    grid-template-columns: 1fr;
+  }
+}

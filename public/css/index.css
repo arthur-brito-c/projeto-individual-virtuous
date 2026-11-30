@@ -1,0 +1,773 @@
+/* =====================================================
+   index.css - estilos da Home do Virtuous
+   ===================================================== */
+
+/* ---------- Cores e fontes usadas na página ----------
+   fundo escuro ........ #0d1018
+   fundo mais escuro ... #06070b
+   azul dos cards ...... #1a2748
+   vinho ............... #6b2638
+   dourado ............. #e0b35c (claro: #ecc780)
+   texto claro ......... #f1ead9
+   títulos ............. Cormorant Garamond
+   textos .............. Josefin Sans
+------------------------------------------------------- */
+
+html {
+  font-size: 80%; 
+  zoom: 90%;
+  
+}
+
+body {
+  background-color: #0d1018;
+  color: #f1ead9;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  width: min(1120px, calc(100% - 32px));
+  z-index: 10;
+  transform: translateX(-50%);
+   background: linear-gradient(110deg, rgba(6, 7, 11, 0.103), rgba(26, 39, 72, 0));
+  border: 1px solid rgba(224, 179, 92, 0.35);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+header nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 9px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+ 
+}
+
+header .logo {
+  width: 100px;
+  height: auto;
+ 
+}
+
+.logo_footer {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.16em;
+}
+
+.botoes_guia {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 53px;
+  font-size: 17px;
+  padding: 10px 22px;
+
+}
+
+.botoes_guia a:hover {
+  color: #ecc780;
+  border: solid;
+  border-width: 1px ;
+  padding: 10px 22px;
+  border-radius: 99px;
+  border-color: #d4af37bf;
+  background-color: rgba(255, 255, 255, 0.08) ;
+
+  
+} 
+
+.botao_entrar {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background-color: #e0b35c;
+  color: #06070b;
+  font-weight: 600;
+}
+
+
+
+/* ---------- Seção Hero ---------- */
+
+.hero_virtuous {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 24px 52px;
+  background-image: linear-gradient(rgba(13, 16, 24, 0.7), rgba(13, 16, 24, 0.95)), url(../assets/imgs/fundo_sala_concerto.png);
+  background-size: cover;
+  background-position: center;
+}
+
+.banner_virtuous {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+#logo_virtuous {
+  width: min(560px, 50vw);
+  z-index: 2;
+  
+}
+
+.banner_virtuous > #logo_virtuous {
+  margin-bottom: 5%;
+}
+
+.h1_hero h1 {
+  max-width: 700px;
+  font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 0.95;
+  color: #ffffff;
+}
+
+.botao_hero {
+  padding: 14px 28px;
+  border: 1px solid #ecc780;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.botao_hero:hover {
+  background-color: #ecc780;
+  color: #06070b;
+}
+
+
+/* ---------- Seção Descobrir ---------- */
+
+.descobrir_virtuous {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.descobrir h2 {
+  font-size: clamp(4.9rem, 4.5vw, 5.8rem);
+}
+
+.descobrir h3 {
+  margin-top: 16px;
+  font-family: "Josefin Sans", Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: rgba(241, 234, 217, 0.7);
+}
+
+/* grade com os 4 cards: 2 por linha */
+.caminhos {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card_caminho {
+  display: block;
+  overflow: hidden;
+  
+  background-color: #1a2748;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.caminhos .card_caminho_compositores{
+  border-radius: 120px 32px 32px 32px;
+  grid-column: span 4;
+  width: 100%;
+  height: 100%;
+  
+
+}
+.caminhos .card_caminho_obras{
+  border-radius: 32px 32px 110px 32px;
+  grid-column: span 3;
+
+}
+
+.caminhos .card_caminho_piano{
+  border-radius: 120px 120px 32px 32px;
+  grid-column: 1 / -1;
+}
+
+.card_caminho:hover {
+  border-color: #ecc780;
+}
+
+.imagem_card {
+  height: 240px;
+  overflow: hidden;
+}
+
+.imagem_card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* recorta a foto sem distorcer */
+  transition: transform 0.5s;
+}
+
+
+/* zoom leve na foto ao passar o mouse */
+.card_caminho:hover .imagem_card img {
+  transform: scale(1.05);
+}
+
+.texto_card {
+  padding: 20px 24px 24px;
+}
+
+.texto_card h3 {
+  font-size: 2rem;
+}
+
+.texto_card p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: rgba(241, 234, 217, 0.75);
+}
+
+/* ---------- Seção Explorar ---------- */
+
+.explorar_virtuous {
+  margin: 0;
+  padding: 80px 24px;
+  border-radius: 100px 100px 0 0;
+  background-image: url(../assets/imgs/fundo_explorar.png);
+}
+
+.titulo_explorar,
+.fatos_interessantes,
+.citacoes {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.titulo_explorar {
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+  text-align: center;
+}
+
+/* card 1 ocupa a coluna da esquerda inteira; cards 2 e 3 ficam empilhados à direita */
+.fatos_interessantes {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+
+.fatos_interessantes .card1{
+  border-radius:  220px 32px 32px 32px;
+}
+.fatos_interessantes .card2{
+  border-radius:  32px 220px 32px 32px;
+}
+
+.fatos_interessantes .card3{
+  border-radius:  32px 32px 140px 32px;
+}
+
+.fatos_interessantes article {
+  border-radius: 24px;
+  padding: 26px;
+}
+
+.fatos_interessantes p{
+  font-size: 1.2rem;;
+}
+
+.fatos_interessantes h3 {
+  margin: 8px 0 12px 0;
+  font-size: 3rem;
+  color: #ecc780;
+}
+
+.fatos_interessantes .card2 p {
+  color: rgba(241, 234, 217, 0.8);
+}
+.fatos_interessantes .card3  p, span {
+  color: rgba(241, 234, 217, 0.8);
+}
+
+ .etiqueta{
+  font-size: 1.0rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.card1 .etiqueta{
+  font-size: 1.0rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.card1 {
+  position: relative;
+  grid-row: span 2;
+  display: flex;
+  align-items: flex-end;
+  min-height: 420px;
+  padding: 0;
+  overflow: hidden;
+  background-color: #1a2748;
+  
+}
+
+.card1 img{
+  border-radius: 220px 32px 32px 32px ;
+  height: 100%;
+  width: 100%;
+}
+
+
+
+.card1::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.62) 42%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  content: "";
+}
+
+.texto_fato {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 26px;
+}
+
+.card1 h3 {
+  color: #ffffff;
+  font-style: italic;
+  
+}
+
+.card2 {
+  background-color: #1a2748;
+}
+
+.numero_grande {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: #ecc780;
+}
+
+.card3 {
+  background-color: #1a2748;
+}
+
+
+.card3 a {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ecc780;
+  text-align: center;
+}
+
+   .aspas_citacao{
+  font-family: "Cormorant Garamond", Georgia, serif;
+ color: #ecc780;
+}
+/* duas citações lado a lado */
+.citacoes {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+blockquote {
+  padding: 26px;
+  border-radius: 24px;
+  background-color: #6b2638;
+}
+
+blockquote p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+cite {
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+  color: var(--dourado);
+}
+
+/* ---------- Chamada para o quiz ---------- */
+
+.cta {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+  background-image: url(../assets/imgs/fundo_cta.png);
+  border-radius: 100px 100px 0 0;
+}
+
+.fundo_explorar{
+  background-image: url(../assets/imgs/fundo_explorar.png);
+  border-radius: 100px 100px 0 0;
+
+}
+
+.h1_cta {
+  font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+}
+
+.parte_botao {
+  margin-top: 28px;
+  padding-left: 24px;
+}
+
+.parte_botao p {
+  font-size: 1.1rem;
+  color: rgba(241, 234, 217, 0.8);
+}
+
+.botao_cta a {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background-color: #e0b35c;
+  color: #06070b;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.botao_cta a:hover {
+  background-color: #ecc780;
+}
+
+.lista_compositores {
+  position: relative;
+  padding: 70px;
+  min-height: 360px;
+  border-radius: 24px;
+  background-color: #06070b;
+}
+
+.nomes_compositores {
+  display: grid;
+  gap: 4px;
+  padding-right: 308px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.2rem;
+  line-height: 1.25;
+}
+
+.compositor_item span {
+  margin-right: 16px;
+  font-family: "Josefin Sans", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: #ecc780;
+}
+
+#C1:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+
+}
+#C2:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+  
+}
+#C3:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+  
+}
+#C4:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+  
+}
+#C5:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+  
+}
+#C6:hover{
+  color: #6b2638;
+  transition: 0.2s ease;
+  cursor: default;
+ 
+  
+}
+
+.imagem_compositor {
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: 32px;
+  transform: translateY(-50%);
+  width: 288px;
+  aspect-ratio: 4 / 5;
+  border: 1px dashed rgba(236, 199, 128, 0.45);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.imagem_compositor img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#C1:hover .imagem_compositor img,
+#C2:hover .imagem_compositor img,
+#C3:hover .imagem_compositor img,
+#C4:hover .imagem_compositor img,
+#C5:hover .imagem_compositor img,
+#C6:hover .imagem_compositor img {
+  display: block;
+}
+
+/* ---------- Footer com teclado ---------- */
+
+.footer_teclado {
+  position: relative;
+  background-color: #06070b;
+  color: #ede7dc;
+  padding: 0 24px 12px;
+}
+
+/* o teclado ocupa a largura toda, no topo do footer */
+.teclado {
+  display: flex;
+  height: 80px;
+  margin: 0 -24px;              /* anula o padding do footer */
+  background-color: #e9e1d0;
+  border-bottom: 2px solid #e0b35c;
+}
+
+/* teclas criadas pelo js/index.js */
+.tecla_branca {
+  position: relative;
+  flex: 1;
+  border: none;
+  border-right: 1px solid #8a7f6a;
+  border-radius: 0 0 8px 8px;
+  background-color: #e9e1d0;
+  cursor: pointer;
+}
+
+.tecla_preta {
+  position: absolute;
+  top: 0;
+  right: -22%;
+  z-index: 1;
+  width: 44%;
+  height: 58%;
+  border-radius: 0 0 6px 6px;
+  background-color: #06070b;
+}
+
+.tecla_branca.apertada {
+  background-color: #ecc780;
+}
+
+.tecla_preta.apertada {
+  background-color: #6b2638;
+}
+
+
+.container_secao {
+  max-width: 1200px;
+  margin: 20px auto 0;
+}
+
+.topo_footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+}
+
+.apresentacao_footer {
+  max-width: 380px;
+}
+
+.logo_footer {
+  font-size: 1.6rem;
+}
+
+.apresentacao_footer p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.colunas_footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-right: 100px;
+  margin-top: 24px;
+}
+
+.colunas_footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.colunas_footer a {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family:  'Josefin Sans', Georgia, 'Times New Roman', Times, serif;
+  
+}
+
+.colunas_footer a:hover {
+  color: #e0b35c;
+  transform: translate(-10px);
+ 
+}
+
+.titulo_coluna {
+  font-size: 1.0rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ecc780;
+  font-family: 'Cinzel', 'Cormorand Garamond', Georgia, 'Times New Roman', Times, serif;
+}
+
+.base_footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+ 
+}
+
+.base_footer #copy{
+  position: relative;
+  right: 17%;
+
+}
+.base_footer #love{
+  position: relative;
+  left: 5%;
+
+}
+.base_footer #contact{
+  position: relative;
+  left: 21%;
+
+}
+
+/* ---------- Telas menores (tablet e celular) ---------- */
+
+@media (max-width: 800px) {
+
+  /* tudo vira uma coluna só */
+  .caminhos,
+  .fatos_interessantes,
+  .citacoes,
+  .cta {
+    grid-template-columns: 1fr;
+  }
+
+  .caminhos .card_caminho {
+    grid-column: 1 / -1;
+  }
+
+  .imagem_card1 {
+    grid-row: auto;
+  }
+
+  .h1_hero h1,
+  .descobrir h2,
+  .titulo_explorar,
+  .h1_cta {
+    font-size: 3rem;
+  }
+
+  #logo_virtuous {
+    width: 300px;
+  }
+
+  .botoes_guia {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .lista_compositores {
+    padding: 20px;
+    min-height: 150px;
+  }
+
+  .nomes_compositores {
+    padding-right: 132px;
+    font-size: 1.6rem;
+  }
+
+  .compositor_item span {
+    margin-right: 8px;
+  }
+
+  .imagem_compositor {
+    right: 20px;
+    width: 120px;
+  }
+}

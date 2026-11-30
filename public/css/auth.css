@@ -1,0 +1,190 @@
+
+  /* estilos de Login e Cadastro
+  
+
+
+/* Fundo compartilhado pelas telas de login e cadastro */
+.pagina_auth {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 110px 24px 40px;
+  background-image: linear-gradient(rgba(13, 16, 24, 0.6), rgba(13, 16, 24, 0.82)), url(../assets/imgs/fundo_sala_concerto.png);
+  background-size: cover;
+  background-position: center;
+}
+
+.pagina_login {
+  align-items: center;
+  padding: 40px 24px;
+}
+
+html{
+  zoom: 85%;
+  
+}
+
+
+
+.caixa_auth_login{
+  width: 100%;
+  max-width: 530px;
+  padding: 36px;
+  border-radius: 32px 140px 32px 32px;
+  background-color: var(--azul);
+  position: absolute;
+  top: 27%;
+  
+}
+.caixa_auth_cadastro{
+  width: 100%;  
+  max-width: 700px;
+  padding: 36px;
+  border-radius: 32px 140px 32px 32px;
+  background-color: var(--azul);
+}
+
+.caixa_auth h2 {
+  margin-bottom: 24px;
+  font-size: 3rem;
+  color: var(--dourado_claro);
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo span
+ {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--texto_suave);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 20px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background-color: var(--fundo);
+  font-family: "Josefin Sans", Arial, sans-serif;
+  font-size: 1rem;
+  color: var(--texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--dourado_claro);
+}
+
+.botao_largo {
+  width: 100%;
+  margin-top: 8px;
+}
+
+
+.card_erro {
+  margin-bottom: 18px;
+  padding: 30px 30px;
+  border-radius: 12px;
+  background-color: var(--vinho);
+  font-size: 1.1rem;
+  color: #ffffff;
+  display: none;
+}
+
+
+.divAguardar {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background-color: rgba(6, 7, 11, 0.6);
+  font-size: 1.2rem;
+  color: var(--texto_suave);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.indicador_carregamento_cadastro {
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(236, 199, 128, 0.35);
+  border-top-color: var(--dourado_claro);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+.indicador_carregamento_login {
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(236, 199, 128, 0.35);
+  border-top-color: var(--dourado_claro);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.texto_entrar {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: var(--texto_suave);
+}
+
+.texto_entrar a {
+  color: var(--dourado_claro);
+  font-weight: 600;
+}
+
+.texto_entrar a:hover {
+  text-decoration: underline;
+}
+
+/* Regras da senha (cadastro)  */
+
+.regras_senha {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -6px 0 18px 18px;
+  font-size: 1.0rem;
+  color: var(--texto_suave);
+}
+.regras_email {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -6px 0 18px 18px;
+  font-size: 1.0rem;
+  color: var(--texto_suave);
+}
+
+
+
+/* Telas menores */
+
+@media (max-width: 800px) {
+  .pagina_auth {
+    padding: 100px 20px 32px;
+  }
+
+  .pagina_login {
+    padding: 32px 20px;
+  }
+
+  .caixa_auth {
+    padding: 26px 22px;
+    border-radius: 32px 80px 32px 32px;
+  }
+}

@@ -1,0 +1,307 @@
+/* =====================================================
+   quiz.css - estilos só da página Quiz (área logada)
+   ===================================================== */
+
+/* ---------- Tela 1: escolher o quiz ---------- */
+
+.grade_quizzes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+html{
+ zoom: 90%;
+}
+/* cada quiz é um card; o botão "Jogar" é quem inicia */
+.card_quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 36px;
+  background-color: var(--azul);
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+/* cantos em arco, como os cards do index */
+.card_quiz:nth-child(1) {
+  border-radius: 140px 32px 32px 32px;
+  padding-top: 56px;
+}
+
+.card_quiz:nth-child(2) {
+  border-radius: 32px 140px 32px 32px;
+  padding-top: 56px;
+}
+
+.card_quiz:hover {
+  border-color: var(--dourado_claro);
+}
+
+.card_quiz h2 {
+  font-size: 2.3rem;
+  color: var(--dourado_claro);
+}
+
+.card_quiz p {
+  color: var(--texto_suave);
+}
+
+/* empurra o botão para o fim do card, alinhado nos dois cards */
+.card_quiz .botao {
+  margin-top: auto;
+}
+
+/* ---------- Tela 2: o jogo (placar + perguntas) ---------- */
+
+.coluna_quiz {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* placar: acertos e erros durante o quiz de conhecimento; resultado no fim */
+#pontuacao {
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 20px 28px;
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  background-color: rgba(26, 39, 72, 0.6);
+}
+
+#pontuacaoDuranteJogo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 0.9rem;
+  color: var(--texto_suave);
+}
+
+#pontuacaoFinalJogo {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+
+#pontuacaoFinal {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dourado_claro);
+}
+
+#msgFinal {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background-color: var(--fundo);
+}
+
+/* o jogo em si */
+#jogo {
+  flex-direction: column;
+  padding: 36px;
+  border-radius: 32px 32px 140px 32px;
+  background-color: var(--azul);
+}
+
+#infoQuestao {
+  margin-bottom: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+#perguntaDaQuestaoAtual {
+  margin-bottom: 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+#infoAlternativas {
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--texto_suave);
+}
+
+/* ---------- Cartão de resultado da afinidade ---------- */
+
+/* o #msgFinal já tem borda e padding; o cartão só organiza o interior */
+.cartao_resultado {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.cartao_retrato {
+  flex: 0 0 180px;
+  text-align: center;
+}
+
+.retrato_img {
+  width: 180px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--dourado);
+  border-radius: 90px 90px 16px 16px;
+  box-shadow: 0 0 0 6px var(--azul), 0 0 0 7px var(--borda);
+}
+
+.estrelas {
+  margin-top: 14px;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  color: var(--dourado_claro);
+}
+
+.cartao_obra {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cartao_obra h3 {
+  font-size: 2rem;
+  color: var(--dourado_claro);
+}
+
+.rotulo_cartao {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.titulo_obra {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .cartao_resultado {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* alternativas: cada uma é um radio escondido + um label bonito */
+#opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#opcoes > span {
+  position: relative;
+  display: block;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.option {
+  display: block;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background-color: var(--fundo);
+  cursor: pointer;
+}
+
+.radio:not(:disabled) + .option:hover {
+  border-color: var(--dourado_claro);
+}
+
+/* alternativa marcada */
+.radio:checked + .option {
+  border-color: var(--dourado_claro);
+  background-color: rgba(224, 179, 92, 0.12);
+}
+
+.radio:focus-visible + .option {
+  outline: 2px solid var(--dourado_claro);
+  outline-offset: 2px;
+}
+
+.radio:disabled + .option {
+  cursor: default;
+}
+
+/* cores do resultado (as mesmas classes do exemplo da aula) */
+#opcoes .option.text-success-with-bg,
+#msgFinal.text-success-with-bg {
+  border-color: #5fae7a;
+  background-color: rgba(95, 174, 122, 0.15);
+}
+
+#opcoes .option.text-danger-with-bg,
+#msgFinal.text-danger-with-bg {
+  border-color: #c9604f;
+  background-color: var(--vinho);
+}
+
+#msgFinal.text-warning-with-bg {
+  border-color: var(--dourado);
+  background-color: rgba(224, 179, 92, 0.12);
+}
+
+/* jogo "apagado" depois do resultado */
+#jogo.text-new-gray {
+  opacity: 0.6;
+} 
+
+.feedback {
+  margin: 20px 0 0 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background-color: var(--fundo);
+  font-size: 0.95rem;
+}
+
+#botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 800px) {
+  .grade_quizzes {
+    grid-template-columns: 1fr;
+  }
+
+  .card_quiz:nth-child(1),
+  .card_quiz:nth-child(2) {
+    padding: 40px 22px 26px;
+    border-radius: 80px 32px 32px 32px;
+  }
+
+  #jogo {
+    padding: 26px 20px;
+    border-radius: 32px 32px 80px 32px;
+  }
+
+  .option {
+    border-radius: 20px;
+  }
+}

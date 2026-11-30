@@ -1,0 +1,155 @@
+/* =====================================================
+   sobre.css - estilos só da página Sobre
+   ===================================================== */
+
+/* ---------- História (foto + texto) ---------- */
+
+.grade_historia {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* espaço da foto em arco (quando tiver a foto, troque a div por uma <img class="foto_sobre">) */
+.foto_sobre {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 24px;
+  object-fit: cover;
+  border: 1px dashed rgba(236, 199, 128, 0.45);
+  border-radius: 220px 32px 32px 32px;
+  background-color: rgba(255, 255, 255, 0.03);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--texto_suave);
+}
+
+.texto_historia .titulo_bloco {
+  margin-bottom: 24px;
+}
+
+.texto_historia p {
+  margin-bottom: 18px;
+  color: var(--texto_suave);
+}
+
+/* ---------- O caminho até aqui: 3 cards por linha ---------- */
+
+.linha_vida {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.momento {
+  padding: 24px 26px;
+  border-radius: 24px;
+  background-color: var(--azul);
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.momento:hover {
+  border-color: var(--dourado_claro);
+}
+
+.momento_quando {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ca9c47;
+}
+
+.momento h3 {
+  margin: 8px 0;
+  font-size: 1.9rem;
+  color: var(--dourado_claro);
+}
+
+.momento p {
+  font-size: 0.95rem;
+  color: var(--texto_suave);
+}
+
+/* ---------- A proposta: a pergunta em destaque vinho, como as citações do index ---------- */
+
+.pergunta_guia {
+  margin: 16px 0 40px 0;
+  padding: 32px;
+  border-radius: 32px 140px 32px 32px;
+  background-color: var(--vinho);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.pilares {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pilar {
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--borda);
+  background-color: rgba(6, 7, 11, 0.6);
+}
+
+.numero_pilar {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--dourado);
+}
+
+.pilar h3 {
+  margin: 8px 0 12px 0;
+  font-size: 2.2rem;
+}
+
+.pilar p {
+  font-size: 0.95rem;
+  color: var(--texto_suave);
+}
+
+/* ---------- Sobre o trabalho ---------- */
+
+.grade_academico {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 48px;
+}
+
+.texto_academico p {
+  margin-bottom: 18px;
+  color: var(--texto_suave);
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 800px) {
+  .grade_historia,
+  .grade_academico,
+  .linha_vida,
+  .pilares {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .foto_sobre {
+    max-width: 340px;
+  }
+
+  .pergunta_guia {
+    padding: 24px;
+    border-radius: 32px 80px 32px 32px;
+  }
+}

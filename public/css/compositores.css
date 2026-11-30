@@ -1,0 +1,145 @@
+/* =====================================================
+   compositores.css - estilos só da página Compositores
+   ===================================================== */
+html{
+  zoom: 80%;
+}
+/* 3 cards por linha */
+.grade_compositores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card_compositor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--azul);
+  border: 3px solid transparent;
+  transition: border-color 0.3s;
+  
+}
+
+.card_compositor_liszt{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--azul);
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+  justify-content: center;
+  align-items: center;
+}
+
+/* cantos em arco alternados, como os cards do index */
+
+
+.card_compositor:hover {
+  border-color: var(--dourado_claro);
+}
+
+.faixa_compositor {
+  position: absolute;
+  z-index: 2;
+  top: 35px; 
+  right: -95px;
+  width: 300px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--dourado_claro);
+  color: #0d1018;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-size: medium;
+}
+
+.cabecalho_pagina span{
+  font-size: medium;
+  font-family: 'Cinzel', Georgia, 'Times New Roman', Times, serif;
+  color: var(--dourado_claro);
+}
+
+#card_beethoven{
+  border-radius: 120px 24px 24px 24px;
+}
+#card_chopin{
+border-radius: 120px 120px 24px 24px;
+}
+#card_mozart{
+border-radius: 24px 120px 24px 24px;
+}
+#card_vivaldi{
+border-radius: 24px 120px 24px 24px;
+}
+#card_paganini{
+border-radius: 120px 120px 24px 24px;
+}
+#card_rachmaninoff{
+border-radius: 120px 24px 24px 24px;
+}
+#card_liszt{
+border-radius: 120px 24px 24px 24px;
+}
+
+
+/* retrato no topo do card */
+.retrato {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;          /* recorta a foto sem distorcer */
+  object-position: center top;
+  transition: transform 0.5s;
+}
+
+/* zoom leve no retrato ao passar o mouse (igual aos cards do index) */
+.card_compositor:hover .retrato {
+  transform: scale(1.05);
+}
+
+.corpo_compositor {
+  position: relative;         /* fica por cima do retrato quando ele dá zoom */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  background-color: var(--azul);
+}
+
+.corpo_compositor h3 {
+  font-size: 2rem;
+}
+
+.datas {
+  font-size: 0.85rem;
+  color: var(--texto_suave);
+}
+
+.corpo_compositor p {
+  font-size: 0.95rem;
+}
+
+
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 1000px) {
+  .grade_compositores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .grade_compositores {
+    grid-template-columns: 1fr;
+  }
+}

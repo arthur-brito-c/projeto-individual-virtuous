@@ -1,0 +1,135 @@
+/* =====================================================
+   obras.css - estilos só da página Obras essenciais
+   ===================================================== */
+
+/* 2 cards por linha */
+.grade_obras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+html{
+  zoom: 90%;
+}
+
+.card_obra,
+.card_obra_direita {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px;
+  background-color: var(--azul);
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.cabecalho_pagina span{
+  font-size: medium;
+  font-family: 'Cinzel', Georgia, 'Times New Roman', Times, serif;
+  color: var(--dourado_claro);
+}
+
+/* canto em arco alternado, como os cards do index */
+.card_obra{
+  border-radius: 32px 32px 140px 32px;
+}
+
+.card_obra_direita {
+  align-items: flex-end;
+  text-align: right;
+  border-radius: 32px 32px 32px 140px;
+}
+
+.card_obra_direita .acoes_obra {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.card_obra:hover,
+.card_obra_direita:hover {
+  border-color: var(--dourado_claro);
+}
+
+.card_obra h3,
+.card_obra_direita h3 {
+  font-size: 2.2rem;
+  color: var(--dourado_claro);
+}
+
+.autoria {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--texto_suave);
+  font-family: 'Cinzel', Georgia, 'Times New Roman', Times, serif;
+}
+
+.autoria span{
+  font-size: large;
+}
+
+.autoria em{
+  color: crimson;
+  
+}
+
+.card_obra p,
+.card_obra_direita p {
+  font-size: 0.95rem;
+}
+
+
+
+/* ---------- Botões de áudio ---------- */
+
+.acoes_obra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;           /* empurra os botões para o fim do card */
+  padding-top: 8px;
+  
+}
+
+.botao_ouvir {
+  padding: 10px 20px;
+  border: 1px solid var(--dourado_claro);
+  border-radius: 999px;
+  font-family: "Josefin Sans", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* "Ouvir no Spotify": só contorno */
+.botao_ouvir {
+  color: #ffffff;
+}
+
+.botao_ouvir:hover {
+  background-color: var(--dourado_claro);
+  color: var(--preto);
+}
+
+.aviso_audio {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: var(--vinho);
+  font-size: 0.9rem;
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 800px) {
+  .grade_obras {
+    grid-template-columns: 1fr;
+  }
+
+  .card_obra,
+  .card_obra_direita {
+    padding: 24px;
+  }
+}
