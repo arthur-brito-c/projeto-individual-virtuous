@@ -2,210 +2,127 @@
 <html lang="pt-br">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtuous - Criar conta</title>
 
-  <title>Virtuous | Cadastro</title>
 
-  <script src="./js/sessao.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
-  
-  <link rel="icon" href="./assets/icon/icone_aba_virtuous.svg" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
 
-<body onload="listar()">
-  <!--header inicio-->
-  <div class="header">
-    <div class="container">
-      <h1 class="titulo">Virtuous</h1>
-      <ul class="navbar">
-        <li>
-          <a href="index.html">Inicial</a>
-        </li>
-        <li>
-          <a href="simulador.html">Simulador</a>
-        </li>
-        <li>|</li>
-        <li>
-          <a href="login.html">Login</a>
-        </li>
-        <li class="agora">
-          <a href="#">Cadastro</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-  <!--header fim-->
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="index.html"><img src="assets/imgs/logo_virtuous_brilho.png"
+          alt="Virtuous - página inicial"></a>
 
-  <div class="login">
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
+      <div class="botoes_guia">
+        <a href="index.html#hero_virtuous">Início</a>
+        <a href="index.html#descobrir_virtuous">Descobrir</a>
+        <a href="index.html#explorar_virtuous">Para Explorar</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="botao_entrar" id="link_entrar" href="login.html">Entrar &rarr;</a>
       </div>
-    </div>
-    <div class="container">
-      <div class="card card-cadastro">
-        <h2>Bem-vindo!</h2>
-        <div class="formulario">
-          <!--
-                         Para inserir mais um campo, copie uma das inputs abaixo.
-                         Assim que inserir vá para o script abaixo.
-                     -->
-          <div class="campo">
-            <span>Código de ativação:</span>
-            <input id="codigo_input" type="text" placeholder="Insira aqui seu código" />
-          </div>
-          <div class="campo">
-            <span>Nome:</span>
-            <input id="nome_input" type="text" placeholder="Seu nome" />
-          </div>
-          <div class="campo">
-            <span>E-mail:</span>
-            <input id="email_input" type="text" placeholder="meuemail@provedor.com" />
-          </div>
-          <div class="campo">
-            <span>Senha:</span>
-            <input id="senha_input" type="password" placeholder="******" />
-          </div>
-          <div class="campo">
-            <span>Confirmação da Senha:</span>
-            <input id="confirmacao_senha_input" type="password" placeholder="******" />
-          </div>
-          <button class="botao" onclick="cadastrar()">Cadastrar</button>
-        </div>
-        <div id="div_aguardar" class="loading-div">
-          <img src="./assets/loading_future.gif" id="loading-gif" />
-        </div>
+    </nav>
+  </header>
 
-        <div id="div_erros_login"></div>
-      </div>
-    </div>
-  </div>
+  <main>
+    <section class="pagina_auth">
+      
+        <div class="caixa_auth_cadastro">
+          <h2>Criar conta</h2>
 
-  <!--footer inicio-->
-  <div class="footer">
-    <div class="container">
-      <h4>Feito com &hearts; por Arthur de Brito | SPTech &copy; 2026</h4>
-    </div>
-  </div>
-  <!--footer fim-->
+
+          <div class="campo">
+            <span>Nome</span>
+            <input id="ipt_nome" type="text" placeholder="Seu nome">
+          </div>
+
+          <div class="campo">
+            <span>E-mail</span>
+            <input id="ipt_email" placeholder="seuemail@virtuous.com" onkeyup="validar_email()">
+          </div>
+
+          <div class="regras_email">
+            <span id="regra_arroba">&#10006; um caractere '@'</span>
+            <span id="regra_ponto">&#10006; sufixo '.com'</span>
+            <span id="regra_arrobaPonto">&#10006; '@' antes de '.'</span>
+
+          </div>
+
+          <div class="campo">
+            <span>Você toca algum instrumento?</span>
+            <select id="slct_instrumento" name="instrumento">
+              <option value="" selected disabled>Selecione uma opção</option>
+              <option value="nenhum">Nenhum</option>
+              <option value="piano">Piano</option>
+              <option value="violino">Violino</option>
+              <option value="violoncelo">Violoncelo</option>
+              <option value="harpa">Harpa</option>
+              <option value="flauta">Flauta</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Qual sua familiaridade com a música erudita?</span>
+            <select id="slct_familiaridade">
+              <option value="" selected disabled>Selecione uma opção</option>
+              <option value="nenhum">Não conheço</option>
+              <option value="iniciante">Iniciante</option>
+              <option value="ocasional">Ouço às vezes</option>
+              <option value="conhecedor">Conheço bem</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <span>Senha</span>
+            <input id="ipt_senha" type="password" placeholder="Crie uma senha" onkeyup="validar_senha()">
+          </div>
+
+
+          <div class="regras_senha">
+            <span id="regra_tamanho">&#10006; 8 ou mais caracteres</span>
+            <span id="regra_maiuscula">&#10006; Uma letra maiúscula</span>
+            <span id="regra_numero">&#10006; Um número</span>
+          </div>
+
+          <div class="campo">
+            <span>Confirme a senha</span>
+            <input id="ipt_confirmacao_senha" type="password" onkeyup="validar_senha()">
+          </div>
+
+          <button class="botao botao_escuro botao_largo" type="button" onclick="cadastrar()">Criar conta</button>
+
+          <br><br><div class="card_erro" id="cardErro">
+            <span id="mensagemErro">Houve um erro ao realizar o cadastro!</span>
+          </div>
+
+          <div id="div_aguardar" class="divAguardar">
+            <span class="indicador_carregamento_cadastro"></span>
+            <span>Cadastro realizado com sucesso! Redirecionando para página de login...</span>
+          </div>
+
+          <p class="texto_entrar">Já tem conta? <a href="login.html">Entrar</a></p>
+        </div>
+    
+    </section>
+
+  </main>
+
+  
+  <script src="js/sessao.js"></script>
+  <script src="js/cadastro.js"></script>
 </body>
 
 </html>
-
-<script>
-
-  // Array para armazenar empresas cadastradas para validação de código de ativação 
-  let listaEmpresasCadastradas = [];
-
-  function cadastrar() {
-    // aguardar();
-
-    //Recupere o valor da nova input pelo nome do id
-    // Agora vá para o método fetch logo abaixo
-    var nomeVar = nome_input.value;
-    var emailVar = email_input.value;
-    var senhaVar = senha_input.value;
-    var confirmacaoSenhaVar = confirmacao_senha_input.value;
-    var codigoVar = codigo_input.value;
-    var idEmpresaVincular
-
-    // Verificando se há algum campo em branco
-    if (
-      nomeVar == "" ||
-      emailVar == "" ||
-      senhaVar == "" ||
-      confirmacaoSenhaVar == "" ||
-      codigoVar == ""
-    ) {
-      cardErro.style.display = "block";
-      mensagem_erro.innerHTML =
-        "(Mensagem de erro para todos os campos em branco)";
-
-      finalizarAguardar();
-      return false;
-    } else {
-      setInterval(sumirMensagem, 5000);
-    }
-
-    // Verificando se o código de ativação é de alguma empresa cadastrada
-    for (let i = 0; i < listaEmpresasCadastradas.length; i++) {
-      if (listaEmpresasCadastradas[i].codigo_ativacao == codigoVar) {
-        idEmpresaVincular = listaEmpresasCadastradas[i].id
-        console.log("Código de ativação válido.");
-        break;
-      } else {
-        cardErro.style.display = "block";
-        mensagem_erro.innerHTML = "(Mensagem de erro para código inválido)";
-        finalizarAguardar();
-      }
-    }
-
-    // Enviando o valor da nova input
-    fetch("/usuarios/cadastrar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        // crie um atributo que recebe o valor recuperado aqui
-        // Agora vá para o arquivo routes/usuario.js
-        nomeServer: nomeVar,
-        emailServer: emailVar,
-        senhaServer: senhaVar,
-        idEmpresaVincularServer: idEmpresaVincular
-      }),
-    })
-      .then(function (resposta) {
-        console.log("resposta: ", resposta);
-
-        if (resposta.ok) {
-          cardErro.style.display = "block";
-
-          mensagem_erro.innerHTML =
-            "Cadastro realizado com sucesso! Redirecionando para tela de Login...";
-
-          setTimeout(() => {
-            window.location = "login.html";
-          }, "2000");
-
-          limparFormulario();
-          finalizarAguardar();
-        } else {
-          throw "Houve um erro ao tentar realizar o cadastro!";
-        }
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-        finalizarAguardar();
-      });
-
-    return false;
-  }
-
-  // Listando empresas cadastradas 
-  function listar() {
-    fetch("/empresas/listar", {
-      method: "GET",
-    })
-      .then(function (resposta) {
-        resposta.json().then((empresas) => {
-          empresas.forEach((empresa) => {
-            listaEmpresasCadastradas.push(empresa);
-
-            console.log("listaEmpresasCadastradas")
-            console.log(listaEmpresasCadastradas[0].codigo_ativacao)
-          });
-        });
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-  }
-
-  function sumirMensagem() {
-    cardErro.style.display = "none";
-  }
-</script>
