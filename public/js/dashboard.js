@@ -50,7 +50,7 @@ function obterDados() {
   Chart.defaults.font.family = '"Josefin Sans", sans-serif';
   Chart.defaults.font.size = 11;
 
-  buscar("/indicadores/familiaridade", mostrarParticipacao);
+  buscar("/indicadores/participacao", mostrarParticipacao);
   buscar("/indicadores/perguntas", plotarPerguntas);
   buscar("/indicadores/desempenho", plotarDesempenho);
   buscar("/indicadores/pianoCompositor", plotarCompositores);
