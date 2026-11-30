@@ -1,81 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Virtuous</title>
 
-    <title>Virtuous | Página Inicial</title>
 
-    <script src="./js/sessao.js"></script>
-
-    
-    <link rel="icon" href="./assets/icon/icone_aba_virtuous.svg" />
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  
 </head>
 
 <body>
-    <div class="header">
-      <div class="container">
-        <h1 class="titulo">Virtuous</h1>
-        <ul class="navbar">
-          <li class="agora">
-            <a href="#">Inicial</a>
-          </li>
-          <li>
-            <a href="simulador.html">Simulador</a>
-          </li>
-          <li>|</li>
-          <li>
-            <a href="login.html">Login</a>
-          </li>
-          <li>
-            <a href="cadastro.html">Cadastro</a>
-          </li>
-        </ul>
+
+ 
+  <header>
+    <nav>
+      <a class="logo" href="#hero_virtuous"><img id="logo_virtuous" src="assets/imgs/logo_virtuous_brilho.png" alt="Logo Virtuous"></a>
+
+      <div class="botoes_guia">
+        <a href="#hero_virtuous">Início</a>
+        <a href="#descobrir_virtuous">Descobrir</a>
+        <a href="#explorar_virtuous">Para Explorar</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="botao_entrar" id="link_entrar" href="login.html">Entrar &rarr;</a>
       </div>
-    </div>
-  
-    <div class="banner">
-      <div class="container">
-        <p> <span></span>  <span></span>.</p>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero_virtuous" class="hero_virtuous">
+      <div class="banner_virtuous">
+
+        <img id="logo_virtuous" src="assets/imgs/logo_virtuous_brilho.png" alt="Logo Virtuous">
+
+        <div aria-hidden="true" style="position:absolute;top:44%;left:0;width:100%;height:49px;background-image:repeating-linear-gradient(to bottom, rgba(198,165,106,0.28) 0, rgba(198,165,106,0.28) 1px, transparent 1px, transparent 11px);background-size:100% 49px;background-repeat:no-repeat;pointer-events:none; "></div>
+        <div aria-hidden="true" style="position:absolute;top:32%;left:0;width:100%;height:49px;background-image:repeating-linear-gradient(to bottom, rgba(198,165,106,0.28) 0, rgba(198,165,106,0.28) 1px, transparent 1px, transparent 11px);background-size:100% 49px;background-repeat:no-repeat;pointer-events:none;"></div>
+        
+        <div class="h1_hero">
+          <h1>Descubra o que existe além das notas.</h1>
+        </div>
+
+        <a class="botao_hero" href="#descobrir_virtuous">Explore o Universo Erudito &rarr;</a>
+
       </div>
-    </div>
+    </section>
+
   
-    <div class="social">
-      <div class="container">
-        <div class="boxes">
-          <div class="box">
-            <img src="">
-            <h4>Missão</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
+    <section id="descobrir_virtuous" class="descobrir_virtuous">
+
+      <div class="descobrir">
+        <h2>Por onde começa <br> a sua <em>descoberta?</em></h2>
+        <h3>— Os 3 Caminhos —</h3>
+      </div>
+
+      <div class="caminhos">
+        <a class="card_caminho card_caminho_compositores" href="compositores.html">
+          <div class="imagem_card imagem_card_compositores" id="img_compositores">
+            <img src="assets/imgs/compositores.webp" alt="">
           </div>
-          <div class="box">
-            <img src="">
-            <h4>Visão</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
+          <div class="texto_card">
+            <h3>Compositores</h3>
+            <p>Vidas inquietas, grandes ideias e os nomes que transformaram a maneira como ouvimos o mundo.</p>
           </div>
-          <div class="box">
-            <img src="">
-            <h4>Valores</h4>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Et, quas cupiditate asperiores provident magnam
-              vitae illum iusto fugiat atque deleniti nulla sed iure suscipit, laborum, aliquid accusantium cum dicta
-              minima.</p>
+        </a>
+
+        <a class="card_caminho card_caminho_obras" href="obras.html">
+          <div class="imagem_card imagem_card_obras" >
+            <img src="assets/imgs/obras.jpg" alt="">
+          </div>
+          <div class="texto_card">
+            <h3>Obras essenciais</h3>
+            <p>Composições para ouvir, compreender e guardar.</p>
+          </div>
+        </a>
+
+       
+
+        <a class="card_caminho card_caminho_piano" href="piano.html">
+          <div class="imagem_card imagem_card_piano" id="img_piano">
+            <img src="assets/imgs/piano.png" alt="">
+          </div>
+          <div class="texto_card">
+            <h3>Universo do piano</h3>
+            <p>Descubra o engenho por trás das teclas, dos pedais e de cada ressonância.</p>
+          </div>
+        </a>
+      </div>
+
+    </section>
+
+  
+     <section class="fundo_explorar">
+    <section id="explorar_virtuous" class="explorar_virtuous">
+
+      <h2 class="titulo_explorar">Toda grande obra <br> guarda um <em>segredo.</em></h2>
+
+      <div class="fatos_interessantes">
+
+     
+        <article class="card1" id="card1">
+          <img src="assets/imgs/beethoven_tocando.jpg" alt="Retrato de Beethoven">
+          <div class="texto_fato">
+            <p class="etiqueta">Você sabia?</p>
+            <h3>Beethoven compôs sua obra de maior sucesso em estado de completa surdez.</h3>
+            <p style="color: var(--dourado);">Ele sentia a música ao encostar uma haste de madeira ao piano para perceber as vibrações pelo maxilar.</p>
+          </div>
+        </article>
+
+       
+        <article class="card2" id="card2">
+          <p style="color: var(--dourado);" class="etiqueta">Curiosidade</p>
+          <span class="numero_grande">9</span>
+          <h3>A Maldição das Sinfonias</h3>
+          <p>A morte de Beethoven logo após concluir sua 9ª Sinfonia instaurou uma superstição sombria entre os compositores da época, de que nenhum músico sobreviveria após concluir o marco.</p>
+        </article>
+
+      
+        <article class="card3" id="card3">
+          <span class="etiqueta">Por trás da obra</span>
+          <h3>As Quatro Estações — Vivaldi</h3>
+          <p>Obra-prima do período Barroco, revolucionou a música ao introduzir o conceito de música programática — criada para contar histórias e pintar cenas reais.</p>
+        </article>
+
+      </div>
+
+      
+      <div class="citacoes">
+        <blockquote>
+          <p><span  class="aspas_citacao" >"</span>O objetivo de toda música boa é tocar a alma.<span class="aspas_citacao" >"</span></p>
+          <cite>Claudio Monteverdi</cite>
+        </blockquote>
+
+        <blockquote>
+          <p><span class="aspas_citacao" >"</span>Eu digo ao meu piano as coisas que costumava dizer a você.<span class="aspas_citacao" >"</span></p>
+          <cite>Frédéric Chopin</cite>
+        </blockquote>
+      </div>
+
+    </section>
+
+  
+    <section class="cta">
+
+      <div class="cta_texto">
+        <h1 class="h1_cta">Se você fosse música, quem teria <em>composto?</em></h1>
+
+        <div class="parte_botao">
+          <p>Responda algumas perguntas e encontre o compositor escondido em você.</p>
+
+          <div class="botao_cta">
+            <a id="botao_quiz" href="cadastro.html">Descubra seu match erudito &rarr;</a>
           </div>
         </div>
       </div>
-    </div>
-  
-    <div class="footer">
-      <div class="container">
-        <h4>Feito com &hearts; por Arthur de Brito | SPTech &copy; 2026</h4>
+
+      <div class="lista_compositores">
+        <div class="nomes_compositores">
+          <div id="C1" class="compositor_item">
+            <span>01</span>Beethoven
+            <div class="imagem_compositor">
+              <img src="assets/imgs/beethoven.jpg" alt="Retrato de Beethoven">
+            </div>
+          </div>
+          <div id="C2" class="compositor_item">
+            <span>02</span>Chopin
+            <div class="imagem_compositor">
+              <img src="assets/imgs/Chopin.jpeg" alt="Retrato de Chopin">
+            </div>
+          </div>
+          
+          <div id="C3" class="compositor_item">
+            <span>03</span>Mozart
+            <div class="imagem_compositor">
+              <img src="assets/imgs/Mozart.jpg" alt="Retrato de Mozart">
+            </div>
+          </div>
+         
+          <div id="C4" class="compositor_item">
+            <span>04</span>Vivaldi
+            <div class="imagem_compositor">
+              <img src="assets/imgs/Vivaldi.jpg" alt="Retrato de Vivaldi">
+            </div>
+          </div>
+          <div id="C5" class="compositor_item">
+            <span>05</span>Paganini
+            <div class="imagem_compositor">
+              <img src="assets/imgs/paganini.jpg" alt="Retrato de Paganini">
+            </div>
+          </div>
+          <div id="C6" class="compositor_item">
+            <span>06</span>Rachmaninoff
+            <div class="imagem_compositor">
+              <img src="assets/imgs/Rachmaninoff.jpg" alt="Retrato de Rachmaninoff">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+</section>
+  </main>
+
+
+  <footer class="footer_teclado">
+   
+    <div class="teclado" id="teclado" aria-label="Teclado de piano para tocar"></div>
+    
+    <div class="container_secao">
+      <div class="topo_footer">
+        <div class="apresentacao_footer">
+          <a class="logo_footer" href="#hero_virtuous">
+            <img id="logo_virtuous" src="assets/imgs/logo_virtuous_brilho.png" alt="Logo Virtuous">
+          </a>
+        </div>
+
+        <div class="colunas_footer">
+          <div>
+            <p class="titulo_coluna">Navegue</p>
+            <a href="#hero_virtuous">Início</a>
+            <a href="#descobrir_virtuous">Descobrir</a>
+            <a href="#explorar_virtuous">Para Explorar</a>
+            <a href="sobre.html">Sobre o projeto</a>
+          </div>
+
+          <div>
+            <p class="titulo_coluna">Descubra</p>
+            <a href="compositores.html">Compositores</a>
+            <a href="obras.html">Obras essenciais</a>
+            <a href="piano.html">Universo do piano</a>
+          </div>
+
+          <div>
+            <p class="titulo_coluna">Sua jornada</p>
+            <a href="login.html">Entrar</a>
+            <a href="cadastro.html">Criar conta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="base_footer">
+        <span id="copy">© 2026 Virtuous</span>
+        <span id="love">&Star; Feito com &hearts; por Arthur Brito &Star;</span>
+        <span id="contact">arthur.carvalho@sptech.school</span>
+       
       </div>
     </div>
-  </body>
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
 
 </html>
