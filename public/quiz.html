@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtuous - Quiz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+
+<body onload="onloadEsconder()">
+  <header id="menuTopo">
+    <nav>
+      <a class="logo" href="index.html"><img src="assets/imgs/logo_virtuous_brilho.png" alt="Virtuous - página inicial"></a>
+
+      <div class="botoes_guia">
+        <a href="quiz.html" class="ativo">Quiz</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Voltar ao site</a>
+        <a class="botao_sair" onclick="limparSessao(); return false;">Sair</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cabecalho_pagina" id="cabecalhoPagina">
+      <div class="container_secao">
+        <p class="rotulo rotulo_dourado">Sua área</p>
+        <h1>Olá, <em id="nomeUsuario"></em></h1>
+        <p class="texto_intro">Escolha um quiz. Seus resultados ficam guardados e aparecem no dashboard.</p>
+      </div>
+    </section>
+
+   
+    <section class="secao_pagina" id="areaEscolha">
+      <div class="container_secao">
+        <div class="grade_quizzes">
+          <article class="card_quiz">
+            <h2>Qual compositor combina com você?</h2>
+            <p>Um teste lúdico para descobrir com qual compositor você tem mais afinidade. Não é uma avaliação psicológica.</p>
+            <button class="botao botao_escuro" id="btnIniciarAfinidade" type="button" onclick="iniciarQuiz('afinidade')">Jogar</button>
+          </article>
+
+          <article class="card_quiz">
+            <h2>Quanto você sabe de música erudita?</h2>
+            <p>Perguntas sobre compositores, obras, períodos e o piano. Você vê a resposta certa depois de cada questão.</p>
+            <button class="botao botao_escuro" id="btnIniciarConhecimento" type="button" onclick="iniciarQuiz('conhecimento')">Jogar</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="secao_pagina" id="pontuacaoEJogo" style="display: none;">
+      <div class="coluna_quiz">
+
+        <div id="pontuacao">
+          <div id="pontuacaoDuranteJogo">
+            <span>Quantidade de acertos: <span id="spanCertas">0</span></span>
+            <span>Quantidade de erros: <span id="spanErradas">0</span></span>
+          </div>
+          <div id="pontuacaoFinalJogo">
+            <span id="pontuacaoFinal">Pontuação final:
+              <span id="spanPontuacaoFinal"></span>
+            </span>
+            <span id="msgFinal"></span>
+            <a class="botao botao_escuro" href="dashboard.html">Ver no dashboard</a>
+          </div>
+        </div>
+
+        <div id="jogo">
+
+          <div id="infoQuestao">
+            <span>Questão atual: <span id="spanNumeroDaQuestaoAtual"></span> de <span id="qtdQuestoes"></span> questões.</span>
+          </div>
+
+          <div id="perguntaDaQuestaoAtual">
+            <span id="spanQuestaoExibida"></span>
+          </div>
+
+          <div id="infoAlternativas">
+            <span><em>Escolha uma opção dentre as abaixo:</em></span>
+          </div>
+
+          <div id="opcoes">
+            <span>
+              <input type="radio" id="primeiraOpcao" name="option" class="radio" value="alternativaA" />
+              <label for="primeiraOpcao" class="option" id="labelOpcaoUm"></label>
+            </span>
+            <span>
+              <input type="radio" id="segundaOpcao" name="option" class="radio" value="alternativaB" />
+              <label for="segundaOpcao" class="option" id="labelOpcaoDois"></label>
+            </span>
+            <span>
+              <input type="radio" id="terceiraOpcao" name="option" class="radio" value="alternativaC" />
+              <label for="terceiraOpcao" class="option" id="labelOpcaoTres"></label>
+            </span>
+            <span>
+              <input type="radio" id="quartaOpcao" name="option" class="radio" value="alternativaD" />
+              <label for="quartaOpcao" class="option" id="labelOpcaoQuatro"></label>
+            </span>
+            <span>
+              <input type="radio" id="quintaOpcao" name="option" class="radio" value="alternativaE" />
+              <label for="quintaOpcao" class="option" id="labelOpcaoCinco"></label>
+            </span>
+          </div>
+
+          <p class="feedback" id="feedback" style="display: none;"></p>
+
+          <div id="botoes">
+            <button class="botao botao_escuro" onclick="submeter()" id="btnSubmeter">Submeter resposta</button>
+            <button class="botao botao_contorno" onclick="avancar()" id="btnProx" disabled>Avançar para próxima questão</button>
+            <button class="botao botao_contorno" onclick="tentarNovamente()" id="btnTentarNovamente" disabled>Voltar aos quizzes</button>
+            <button class="botao botao_contorno" onclick="tentarNovamente()" id="btnSair">Sair do quiz</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer_simples" id="rodapePagina">
+    <div class="container_secao">
+      <div class="base_footer">
+        <span id="copy">© 2026 Virtuous</span>
+        <span id="love">&Star; Feito com &hearts; por Arthur Brito &Star;</span>
+        <span id="contact">arthur.carvalho@sptech.school</span>
+       
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sessao.js"></script>
+  <script src="js/dados_quiz.js"></script>
+ 
+  <script src="js/quiz.js"></script>
+</body>
+
+</html>
