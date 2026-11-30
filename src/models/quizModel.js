@@ -25,9 +25,9 @@ function inserirRespostas(idTentativa, respostas) {
     }
 
     var instrucaoSql = `
-        INSERT INTO resposta (?, ?, ?) VALUES ${linhas};
+        INSERT INTO resposta (fk_tentativa, num_pergunta, acertou) VALUES ${linhas};
     `;
-    return database.executar(instrucaoSql, [fk_tentativa, num_pergunta, acertou]);
+    return database.executar(instrucaoSql);
 }
 
 module.exports = {

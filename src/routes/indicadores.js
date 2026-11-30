@@ -4,7 +4,7 @@ var router = express.Router();
 var indicadoresController = require("../controllers/indicadoresController");
 
 
-router.get("/familiaridade", function (req, res) {
+router.get("/participacao", function (req, res) {
     indicadoresController.participacao(req, res);
 });
 
