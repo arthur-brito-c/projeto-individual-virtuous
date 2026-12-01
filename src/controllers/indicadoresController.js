@@ -1,7 +1,5 @@
 var indicadoresModel = require("../models/indicadoresModel");
 
-// As cinco funções fazem o mesmo caminho: chamam o model, e se deu certo devolvem os dados em JSON (status 200);
-// se o banco der erro, devolvem o erro (status 500).
 
 function participacao(req, res) {
     indicadoresModel.participacao()

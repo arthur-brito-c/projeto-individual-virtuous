@@ -13,7 +13,6 @@ CREATE TABLE usuario (
   senha VARCHAR(255) NOT NULL,           
   familiaridade VARCHAR(15) NOT NULL,
   instrumento VARCHAR(20) NOT NULL DEFAULT 'nenhum',
-  dt_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT chk_familiaridade
     CHECK (familiaridade IN ('nenhum','iniciante', 'ocasional', 'conhecedor')),
   CONSTRAINT chk_instrumento
@@ -41,7 +40,6 @@ CREATE TABLE tentativa (
   fk_quiz INT NOT NULL,
   pontuacao INT NULL,
   fk_compositor INT NULL,
-  dt_tentativa DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (fk_usuario) REFERENCES usuario(id),
   FOREIGN KEY (fk_quiz) REFERENCES quiz(id),
   FOREIGN KEY (fk_compositor) REFERENCES compositor(id)

@@ -105,7 +105,7 @@ function textoQuizzes(quantidade) {
   return quantidade + " quizzes";
 }
 
-// Cria um gráfico de barras em pé, de 0 a 100% (usado por três gráficos)
+// Cria um gráfico de barras em pé, de 0 a 100%
 function criarGraficoPorcentagem(idCanvas, rotulos, taxas, cores) {
   var ctx = document.getElementById(idCanvas).getContext("2d");
   new Chart(ctx, {

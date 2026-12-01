@@ -14,10 +14,7 @@ function cadastrar() {
   var instrumentoVar = slct_instrumento.value;
   var familiaridadeVar = slct_familiaridade.value;
 
-  // var codigoVar = codigo_input.value;
-  // var idEmpresaVincular
 
-  // Verificando se há algum campo em branco
   if (
     nomeVar == "" ||
     emailVar == "" ||
@@ -25,7 +22,7 @@ function cadastrar() {
     confirmacaoSenhaVar == "" ||
     instrumentoVar == "" ||
     familiaridadeVar == ""
-    //   codigoVar == ""
+   
   ) {
     cardErro.style.display = "block";
     mensagemErro.textContent = "Campos em branco! Por favor, preencha!";
@@ -37,19 +34,7 @@ function cadastrar() {
     cardErro.style.display = "none";
   }
 
-  // Verificando se o código de ativação é de alguma empresa cadastrada
-  // for (let i = 0; i < listaEmpresasCadastradas.length; i++) {
-  //   if (listaEmpresasCadastradas[i].codigo_ativacao == codigoVar) {
-  //     idEmpresaVincular = listaEmpresasCadastradas[i].id
-  //     console.log("Código de ativação válido.");
-  //     break;
-  //   } else {
-  //     cardErro.style.display = "block";
-  //     mensagem_erro.innerHTML = "(Mensagem de erro para código inválido)";
-  //     finalizarAguardar();
-  //   }
-  // }
-
+  
   // Enviando o valor da nova input
   fetch("/usuarios/cadastrar", {
     method: "POST",
@@ -65,7 +50,7 @@ function cadastrar() {
       confirmacaoSenhaServer: confirmacaoSenhaVar,
       instrumentoServer: instrumentoVar,
       familiaridadeServer: familiaridadeVar
-      // idEmpresaVincularServer: idEmpresaVincular
+      
     }),
   })
     .then(function (resposta) {
@@ -107,29 +92,7 @@ function cadastrar() {
   return false;
 }
 
-// Listando empresas cadastradas 
-// function listar() {
-//   fetch("/empresas/listar", {
-//     method: "GET",
-//   })
-//     .then(function (resposta) {
-//       resposta.json().then((empresas) => {
-//         empresas.forEach((empresa) => {
-//           listaEmpresasCadastradas.push(empresa);
 
-//           console.log("listaEmpresasCadastradas")
-//           console.log(listaEmpresasCadastradas[0].codigo_ativacao)
-//         });
-//       });
-//     })
-//     .catch(function (resposta) {
-//       console.log(`#ERRO: ${resposta}`);
-//     });
-// }
-
-// function sumirMensagem() {
-//   cardErro.style.display = "none";
-// }
 
 function validar_email() {
   let email = ipt_email.value;

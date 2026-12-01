@@ -11,12 +11,7 @@ function entrar() {
 
         return false;
     }
-    // else {
-    // setInterval(sumirMensagem, 5000)
-    // }
-
-    // console.log("FORM LOGIN: ", emailVar);
-    // console.log("FORM SENHA: ", senhaVar);
+  
 
     fetch("/usuarios/autenticar", {
         method: "POST",
@@ -39,7 +34,7 @@ function entrar() {
                 sessionStorage.EMAIL_USUARIO = json.email;
                 sessionStorage.NOME_USUARIO = json.nome;
                 sessionStorage.ID_USUARIO = json.id;
-                // sessionStorage.AQUARIOS = JSON.stringify(json.aquarios)
+         
                 aguardar();
 
                 setTimeout(function () {
@@ -72,7 +67,4 @@ function entrar() {
     return false;
 }
 
-// function sumirMensagem() {
-//     card_erro.style.display = "none"
-// }
 
